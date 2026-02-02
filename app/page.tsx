@@ -5,6 +5,9 @@ import {
   Calendar,
   CalendarCell,
   CalendarGrid,
+  CalendarGridHeader,
+  CalendarGridBody,
+  CalendarHeaderCell,
   Checkbox,
   CheckboxGroup,
   DateInput,
@@ -37,7 +40,6 @@ import {
   TabPanel,
   Tabs,
   Text,
-  TextArea,
   TextField,
 } from "react-aria-components";
 import { useState } from "react";
@@ -46,97 +48,68 @@ export default function ReactAriaShowcase() {
   const [selectedComponent, setSelectedComponent] = useState("button");
 
   const components = [
-    // Actions
     { id: "button", label: "Button" },
-    { id: "toggle-button", label: "Toggle Button" },
-    { id: "file-trigger", label: "File Trigger" },
-    
-    // Form Inputs
-    { id: "text-field", label: "Text Field" },
-    { id: "search-field", label: "Search Field" },
-    { id: "number-field", label: "Number Field" },
-    { id: "date-picker", label: "Date Picker" },
-    { id: "date-range-picker", label: "Date Range Picker" },
-    { id: "time-field", label: "Time Field" },
     { id: "checkbox", label: "Checkbox" },
-    { id: "radio", label: "Radio Group" },
-    { id: "switch", label: "Switch" },
-    { id: "slider", label: "Slider" },
-    { id: "meter", label: "Meter" },
-    { id: "progress-bar", label: "Progress Bar" },
+    { id: "date-picker", label: "Date Picker" },
+    { id: "dialog", label: "Dialog" },
     { id: "form", label: "Form" },
-    
-    // Selection
-    { id: "select", label: "Select" },
-    { id: "combo-box", label: "Combo Box" },
     { id: "listbox", label: "List Box" },
-    { id: "tag-group", label: "Tag Group" },
-    { id: "grid-list", label: "Grid List" },
-    { id: "table", label: "Table" },
-    { id: "tree", label: "Tree" },
-    
-    // Overlays
-    { id: "dialog", label: "Dialog / Modal" },
-    { id: "popover", label: "Popover" },
-    { id: "tooltip", label: "Tooltip" },
-    { id: "menu", label: "Menu" },
-    { id: "context-menu", label: "Context Menu" },
-    { id: "toast", label: "Toast" },
-    
-    // Navigation
+    { id: "number-field", label: "Number Field" },
+    { id: "radio", label: "Radio Group" },
+    { id: "select", label: "Select" },
+    { id: "slider", label: "Slider" },
+    { id: "switch", label: "Switch" },
     { id: "tabs", label: "Tabs" },
-    { id: "breadcrumbs", label: "Breadcrumbs" },
-    { id: "link", label: "Link" },
-    { id: "disclosure", label: "Disclosure" },
-    
-    // Calendar
-    { id: "calendar", label: "Calendar" },
-    { id: "range-calendar", label: "Range Calendar" },
-    
-    // Color
-    { id: "color-picker", label: "Color Picker" },
-    
-    // Drag & Drop
-    { id: "drop-zone", label: "Drop Zone" },
+    { id: "text-field", label: "Text Field" },
   ];
 
   const renderComponent = () => {
     switch (selectedComponent) {
       case "button":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Button</h2>
-            <p className="text-muted-foreground">A button allows a user to perform an action.</p>
-            <div className="flex gap-4">
-              <Button className="px-4 py-2 bg-stone-900 text-stone-50 rounded-md hover:bg-stone-800">Primary</Button>
-              <Button className="px-4 py-2 border border-stone-300 rounded-md hover:bg-stone-100">Secondary</Button>
-              <Button isDisabled className="px-4 py-2 bg-stone-200 text-stone-500 rounded-md cursor-not-allowed">Disabled</Button>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Button</h2>
+              <p className="text-stone-600">A button allows a user to perform an action.</p>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              <Button className="px-4 py-2 bg-stone-900 text-white rounded-md hover:bg-stone-800 pressed:bg-stone-700 outline-none focus-visible:ring-2 focus-visible:ring-stone-400">
+                Primary
+              </Button>
+              <Button className="px-4 py-2 border border-stone-300 rounded-md hover:bg-stone-100 pressed:bg-stone-200 outline-none focus-visible:ring-2 focus-visible:ring-stone-400">
+                Secondary
+              </Button>
+              <Button isDisabled className="px-4 py-2 bg-stone-200 text-stone-500 rounded-md cursor-not-allowed">
+                Disabled
+              </Button>
             </div>
           </div>
         );
 
       case "checkbox":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Checkbox</h2>
-            <p className="text-muted-foreground">A checkbox allows a user to select multiple items.</p>
-            <CheckboxGroup className="space-y-2">
-              <Label>Select options</Label>
-              <Checkbox value="option1" className="flex items-center gap-2">
-                <div className="w-4 h-4 border border-stone-400 rounded flex items-center justify-center data-[selected]:bg-stone-900 data-[selected]:border-stone-900">
-                  <svg className="w-3 h-3 text-white hidden data-[selected]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Checkbox</h2>
+              <p className="text-stone-600">A checkbox allows a user to select multiple items.</p>
+            </div>
+            <CheckboxGroup className="space-y-3">
+              <Label className="text-sm font-medium">Select options</Label>
+              <Checkbox value="option1" className="group flex items-center gap-3 cursor-pointer">
+                <div className="w-5 h-5 border-2 border-stone-400 rounded flex items-center justify-center transition-colors group-data-[selected]:bg-stone-900 group-data-[selected]:border-stone-900">
+                  <svg className="w-3.5 h-3.5 text-white opacity-0 group-data-[selected]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                     <path d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                Option 1
+                <span>Option 1</span>
               </Checkbox>
-              <Checkbox value="option2" className="flex items-center gap-2">
-                <div className="w-4 h-4 border border-stone-400 rounded flex items-center justify-center data-[selected]:bg-stone-900 data-[selected]:border-stone-900">
-                  <svg className="w-3 h-3 text-white hidden data-[selected]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+              <Checkbox value="option2" className="group flex items-center gap-3 cursor-pointer">
+                <div className="w-5 h-5 border-2 border-stone-400 rounded flex items-center justify-center transition-colors group-data-[selected]:bg-stone-900 group-data-[selected]:border-stone-900">
+                  <svg className="w-3.5 h-3.5 text-white opacity-0 group-data-[selected]:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                     <path d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                Option 2
+                <span>Option 2</span>
               </Checkbox>
             </CheckboxGroup>
           </div>
@@ -144,52 +117,63 @@ export default function ReactAriaShowcase() {
 
       case "date-picker":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Date Picker</h2>
-            <p className="text-muted-foreground">Combines a DateField and a Calendar popover.</p>
-            <DatePicker className="space-y-2">
-              <Label>Date</Label>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Date Picker</h2>
+              <p className="text-stone-600">Combines a DateField and a Calendar popover.</p>
+            </div>
+            <DatePicker className="space-y-2 max-w-xs">
+              <Label className="text-sm font-medium">Date</Label>
               <Group className="flex items-center gap-2">
-                <DateInput className="flex items-center border border-stone-300 rounded-md px-3 py-2">
-                  {(segment) => <DateSegment segment={segment} className="px-0.5 outline-none focus:bg-stone-200 rounded" />}
+                <DateInput className="flex items-center border border-stone-300 rounded-md px-3 py-2 bg-white">
+                  {(segment) => <DateSegment segment={segment} className="px-0.5 outline-none focus:bg-stone-200 rounded data-[literal]:px-0" />}
                 </DateInput>
-                <Button className="px-3 py-2 bg-stone-900 text-stone-50 rounded-md">Open Calendar</Button>
+                <Button className="px-3 py-2 bg-stone-900 text-white rounded-md hover:bg-stone-800">
+                  Calendar
+                </Button>
               </Group>
               <Popover className="bg-white border border-stone-200 rounded-lg p-4 mt-2">
                 <Dialog>
-                  <Calendar>
-                    <header className="flex items-center justify-between mb-4">
-                      <Button slot="previous">&#8249;</Button>
+                  <Calendar className="space-y-4">
+                    <header className="flex items-center justify-between">
+                      <Button slot="previous" className="p-1 hover:bg-stone-100 rounded">&#8249;</Button>
                       <Heading />
-                      <Button slot="next">&#8250;</Button>
+                      <Button slot="next" className="p-1 hover:bg-stone-100 rounded">&#8250;</Button>
                     </header>
                     <CalendarGrid>
-                      {(date) => <CalendarCell date={date} />}
+                      {(date) => <CalendarCell date={date} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-stone-100 cursor-pointer data-[selected]:bg-stone-900 data-[selected]:text-white" />}
                     </CalendarGrid>
                   </Calendar>
                 </Dialog>
               </Popover>
-              <FieldError className="text-red-600 text-sm" />
             </DatePicker>
           </div>
         );
 
       case "dialog":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Dialog</h2>
-            <p className="text-muted-foreground">An overlay element which blocks interaction with elements outside it.</p>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Dialog</h2>
+              <p className="text-stone-600">An overlay element which blocks interaction with elements outside it.</p>
+            </div>
             <DialogTrigger>
-              <Button className="px-4 py-2 bg-stone-900 text-stone-50 rounded-md">Open Dialog</Button>
-              <Modal className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-                <Dialog className="bg-white rounded-lg p-6 max-w-md w-full m-4">
+              <Button className="px-4 py-2 bg-stone-900 text-white rounded-md hover:bg-stone-800">
+                Open Dialog
+              </Button>
+              <Modal className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out">
+                <Dialog className="bg-white rounded-lg p-6 max-w-md w-full m-4 entering:animate-in entering:zoom-in-95">
                   {({ close }) => (
                     <div className="space-y-4">
                       <h2 className="text-lg font-semibold">Dialog Title</h2>
-                      <p>This is a dialog with React Aria Components.</p>
+                      <p className="text-stone-600">This is a dialog with React Aria Components.</p>
                       <div className="flex justify-end gap-2">
-                        <Button onPress={close} className="px-4 py-2 border border-stone-300 rounded-md">Cancel</Button>
-                        <Button onPress={close} className="px-4 py-2 bg-stone-900 text-stone-50 rounded-md">Confirm</Button>
+                        <Button onPress={close} className="px-4 py-2 border border-stone-300 rounded-md hover:bg-stone-100">
+                          Cancel
+                        </Button>
+                        <Button onPress={close} className="px-4 py-2 bg-stone-900 text-white rounded-md hover:bg-stone-800">
+                          Confirm
+                        </Button>
                       </div>
                     </div>
                   )}
@@ -201,40 +185,46 @@ export default function ReactAriaShowcase() {
 
       case "form":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Form</h2>
-            <p className="text-muted-foreground">A form with validation and error handling.</p>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Form</h2>
+              <p className="text-stone-600">A form with validation and error handling.</p>
+            </div>
             <Form className="space-y-4 max-w-md">
               <TextField name="email" type="email" isRequired className="space-y-1">
-                <Label>Email</Label>
-                <Input className="w-full border border-stone-300 rounded-md px-3 py-2" />
+                <Label className="text-sm font-medium">Email</Label>
+                <Input className="w-full border border-stone-300 rounded-md px-3 py-2 outline-none focus:border-stone-900" />
                 <FieldError className="text-red-600 text-sm" />
               </TextField>
               
               <TextField name="password" type="password" isRequired className="space-y-1">
-                <Label>Password</Label>
-                <Input className="w-full border border-stone-300 rounded-md px-3 py-2" />
+                <Label className="text-sm font-medium">Password</Label>
+                <Input className="w-full border border-stone-300 rounded-md px-3 py-2 outline-none focus:border-stone-900" />
                 <FieldError className="text-red-600 text-sm" />
               </TextField>
               
-              <Button type="submit" className="px-4 py-2 bg-stone-900 text-stone-50 rounded-md">Submit</Button>
+              <Button type="submit" className="px-4 py-2 bg-stone-900 text-white rounded-md hover:bg-stone-800">
+                Submit
+              </Button>
             </Form>
           </div>
         );
 
       case "listbox":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">List Box</h2>
-            <p className="text-muted-foreground">Displays a list of options and allows selection.</p>
-            <ListBox selectionMode="multiple" className="border border-stone-200 rounded-md max-w-xs">
-              <ListBoxItem className="px-4 py-2 cursor-pointer hover:bg-stone-100 data-[selected]:bg-stone-900 data-[selected]:text-white">
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">List Box</h2>
+              <p className="text-stone-600">Displays a list of options and allows selection.</p>
+            </div>
+            <ListBox selectionMode="multiple" className="border border-stone-200 rounded-md max-w-xs overflow-hidden">
+              <ListBoxItem className="px-4 py-3 cursor-pointer outline-none hover:bg-stone-100 focus:bg-stone-100 data-[selected]:bg-stone-900 data-[selected]:text-white">
                 Item 1
               </ListBoxItem>
-              <ListBoxItem className="px-4 py-2 cursor-pointer hover:bg-stone-100 data-[selected]:bg-stone-900 data-[selected]:text-white">
+              <ListBoxItem className="px-4 py-3 cursor-pointer outline-none hover:bg-stone-100 focus:bg-stone-100 data-[selected]:bg-stone-900 data-[selected]:text-white">
                 Item 2
               </ListBoxItem>
-              <ListBoxItem className="px-4 py-2 cursor-pointer hover:bg-stone-100 data-[selected]:bg-stone-900 data-[selected]:text-white">
+              <ListBoxItem className="px-4 py-3 cursor-pointer outline-none hover:bg-stone-100 focus:bg-stone-100 data-[selected]:bg-stone-900 data-[selected]:text-white">
                 Item 3
               </ListBoxItem>
             </ListBox>
@@ -243,15 +233,17 @@ export default function ReactAriaShowcase() {
 
       case "number-field":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Number Field</h2>
-            <p className="text-muted-foreground">Allows a user to enter a number with stepper buttons.</p>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Number Field</h2>
+              <p className="text-stone-600">Allows a user to enter a number with stepper buttons.</p>
+            </div>
             <NumberField className="space-y-1 max-w-xs">
-              <Label>Quantity</Label>
-              <Group className="flex items-center border border-stone-300 rounded-md">
-                <Button slot="decrement" className="px-3 py-2 border-r border-stone-300 hover:bg-stone-100">-</Button>
+              <Label className="text-sm font-medium">Quantity</Label>
+              <Group className="flex items-center border border-stone-300 rounded-md overflow-hidden">
+                <Button slot="decrement" className="px-4 py-2 border-r border-stone-300 hover:bg-stone-100 pressed:bg-stone-200 outline-none">-</Button>
                 <Input className="flex-1 px-3 py-2 text-center outline-none" />
-                <Button slot="increment" className="px-3 py-2 border-l border-stone-300 hover:bg-stone-100">+</Button>
+                <Button slot="increment" className="px-4 py-2 border-l border-stone-300 hover:bg-stone-100 pressed:bg-stone-200 outline-none">+</Button>
               </Group>
             </NumberField>
           </div>
@@ -259,22 +251,24 @@ export default function ReactAriaShowcase() {
 
       case "radio":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Radio Group</h2>
-            <p className="text-muted-foreground">Allows a user to select a single item from mutually exclusive options.</p>
-            <RadioGroup className="space-y-2">
-              <Label>Select an option</Label>
-              <Radio value="option1" className="flex items-center gap-2 cursor-pointer">
-                <div className="w-4 h-4 rounded-full border-2 border-stone-400 flex items-center justify-center data-[selected]:border-stone-900">
-                  <div className="w-2 h-2 rounded-full bg-stone-900 hidden data-[selected]:block" />
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Radio Group</h2>
+              <p className="text-stone-600">Allows a user to select a single item from mutually exclusive options.</p>
+            </div>
+            <RadioGroup className="space-y-3">
+              <Label className="text-sm font-medium">Select an option</Label>
+              <Radio value="option1" className="group flex items-center gap-3 cursor-pointer outline-none">
+                <div className="w-5 h-5 rounded-full border-2 border-stone-400 flex items-center justify-center transition-colors group-data-[selected]:border-stone-900">
+                  <div className="w-2.5 h-2.5 rounded-full bg-stone-900 opacity-0 group-data-[selected]:opacity-100 transition-opacity" />
                 </div>
-                Option 1
+                <span>Option 1</span>
               </Radio>
-              <Radio value="option2" className="flex items-center gap-2 cursor-pointer">
-                <div className="w-4 h-4 rounded-full border-2 border-stone-400 flex items-center justify-center data-[selected]:border-stone-900">
-                  <div className="w-2 h-2 rounded-full bg-stone-900 hidden data-[selected]:block" />
+              <Radio value="option2" className="group flex items-center gap-3 cursor-pointer outline-none">
+                <div className="w-5 h-5 rounded-full border-2 border-stone-400 flex items-center justify-center transition-colors group-data-[selected]:border-stone-900">
+                  <div className="w-2.5 h-2.5 rounded-full bg-stone-900 opacity-0 group-data-[selected]:opacity-100 transition-opacity" />
                 </div>
-                Option 2
+                <span>Option 2</span>
               </Radio>
             </RadioGroup>
           </div>
@@ -282,20 +276,22 @@ export default function ReactAriaShowcase() {
 
       case "select":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Select</h2>
-            <p className="text-muted-foreground">Displays a collapsible list of options.</p>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Select</h2>
+              <p className="text-stone-600">Displays a collapsible list of options.</p>
+            </div>
             <Select className="space-y-1 max-w-xs">
-              <Label>Favorite fruit</Label>
-              <Button className="flex items-center justify-between w-full border border-stone-300 rounded-md px-3 py-2">
+              <Label className="text-sm font-medium">Favorite fruit</Label>
+              <Button className="flex items-center justify-between w-full border border-stone-300 rounded-md px-3 py-2 bg-white hover:bg-stone-50 outline-none focus:border-stone-900">
                 <SelectValue />
                 <span aria-hidden="true">▼</span>
               </Button>
               <Popover className="bg-white border border-stone-200 rounded-md mt-1 min-w-[200px]">
                 <ListBox>
-                  <ListBoxItem className="px-3 py-2 cursor-pointer hover:bg-stone-100">Apple</ListBoxItem>
-                  <ListBoxItem className="px-3 py-2 cursor-pointer hover:bg-stone-100">Banana</ListBoxItem>
-                  <ListBoxItem className="px-3 py-2 cursor-pointer hover:bg-stone-100">Cherry</ListBoxItem>
+                  <ListBoxItem className="px-3 py-2 cursor-pointer outline-none hover:bg-stone-100 focus:bg-stone-100">Apple</ListBoxItem>
+                  <ListBoxItem className="px-3 py-2 cursor-pointer outline-none hover:bg-stone-100 focus:bg-stone-100">Banana</ListBoxItem>
+                  <ListBoxItem className="px-3 py-2 cursor-pointer outline-none hover:bg-stone-100 focus:bg-stone-100">Cherry</ListBoxItem>
                 </ListBox>
               </Popover>
             </Select>
@@ -304,16 +300,18 @@ export default function ReactAriaShowcase() {
 
       case "slider":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Slider</h2>
-            <p className="text-muted-foreground">Allows a user to select one or more values within a range.</p>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Slider</h2>
+              <p className="text-stone-600">Allows a user to select one or more values within a range.</p>
+            </div>
             <Slider defaultValue={50} className="max-w-xs">
               <div className="flex items-center justify-between mb-2">
-                <Label>Volume</Label>
+                <Label className="text-sm font-medium">Volume</Label>
                 <SliderOutput />
               </div>
               <SliderTrack className="relative h-2 bg-stone-200 rounded-full">
-                <SliderThumb className="w-4 h-4 bg-stone-900 rounded-full cursor-grab active:cursor-grabbing absolute top-1/2 -translate-y-1/2 -translate-x-1/2" />
+                <SliderThumb className="w-5 h-5 bg-stone-900 rounded-full cursor-grab active:cursor-grabbing absolute top-1/2 -translate-y-1/2 -translate-x-1/2 outline-none focus-visible:ring-2 focus-visible:ring-stone-400" />
               </SliderTrack>
             </Slider>
           </div>
@@ -321,40 +319,44 @@ export default function ReactAriaShowcase() {
 
       case "switch":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Switch</h2>
-            <p className="text-muted-foreground">Allows a user to turn a setting on or off.</p>
-            <Switch className="flex items-center gap-3 cursor-pointer">
-              <div className="w-11 h-6 bg-stone-300 rounded-full relative transition-colors data-[selected]:bg-stone-900">
-                <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform data-[selected]:translate-x-5" />
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Switch</h2>
+              <p className="text-stone-600">Allows a user to turn a setting on or off.</p>
+            </div>
+            <Switch className="group flex items-center gap-3 cursor-pointer">
+              <div className="w-11 h-6 bg-stone-300 rounded-full relative transition-colors group-data-[selected]:bg-stone-900">
+                <div className="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform group-data-[selected]:translate-x-5" />
               </div>
-              Airplane Mode
+              <span>Airplane Mode</span>
             </Switch>
           </div>
         );
 
       case "tabs":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Tabs</h2>
-            <p className="text-muted-foreground">Organizes content into multiple sections.</p>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Tabs</h2>
+              <p className="text-stone-600">Organizes content into multiple sections.</p>
+            </div>
             <Tabs>
               <TabList className="flex border-b border-stone-200">
-                <Tab className="px-4 py-2 cursor-pointer border-b-2 border-transparent hover:border-stone-300 data-[selected]:border-stone-900">Account</Tab>
-                <Tab className="px-4 py-2 cursor-pointer border-b-2 border-transparent hover:border-stone-300 data-[selected]:border-stone-900">Settings</Tab>
-                <Tab className="px-4 py-2 cursor-pointer border-b-2 border-transparent hover:border-stone-300 data-[selected]:border-stone-900">Security</Tab>
+                <Tab className="px-4 py-2 cursor-pointer outline-none border-b-2 border-transparent hover:border-stone-300 data-[selected]:border-stone-900 transition-colors">Account</Tab>
+                <Tab className="px-4 py-2 cursor-pointer outline-none border-b-2 border-transparent hover:border-stone-300 data-[selected]:border-stone-900 transition-colors">Settings</Tab>
+                <Tab className="px-4 py-2 cursor-pointer outline-none border-b-2 border-transparent hover:border-stone-300 data-[selected]:border-stone-900 transition-colors">Security</Tab>
               </TabList>
               <TabPanel className="p-4">
-                <h3 className="font-semibold">Account Settings</h3>
-                <p>Manage your account details here.</p>
+                <h3 className="font-semibold mb-2">Account Settings</h3>
+                <p className="text-stone-600">Manage your account details here.</p>
               </TabPanel>
               <TabPanel className="p-4">
-                <h3 className="font-semibold">General Settings</h3>
-                <p>Configure your preferences.</p>
+                <h3 className="font-semibold mb-2">General Settings</h3>
+                <p className="text-stone-600">Configure your preferences.</p>
               </TabPanel>
               <TabPanel className="p-4">
-                <h3 className="font-semibold">Security Settings</h3>
-                <p>Update your security preferences.</p>
+                <h3 className="font-semibold mb-2">Security Settings</h3>
+                <p className="text-stone-600">Update your security preferences.</p>
               </TabPanel>
             </Tabs>
           </div>
@@ -362,47 +364,50 @@ export default function ReactAriaShowcase() {
 
       case "text-field":
         return (
-          <div className="space-y-4">
-            <h2 className="text-xl font-semibold">Text Field</h2>
-            <p className="text-muted-foreground">Allows a user to enter plain text.</p>
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Text Field</h2>
+              <p className="text-stone-600">Allows a user to enter plain text.</p>
+            </div>
             <div className="space-y-4 max-w-md">
               <TextField className="space-y-1">
-                <Label>Name</Label>
-                <Input className="w-full border border-stone-300 rounded-md px-3 py-2" placeholder="Enter your name" />
+                <Label className="text-sm font-medium">Name</Label>
+                <Input className="w-full border border-stone-300 rounded-md px-3 py-2 outline-none focus:border-stone-900" placeholder="Enter your name" />
               </TextField>
               
               <TextField type="email" isRequired className="space-y-1">
-                <Label>Email</Label>
-                <Input className="w-full border border-stone-300 rounded-md px-3 py-2" placeholder="Enter your email" />
-                <Text className="text-sm text-stone-500" slot="description">We will never share your email.</Text>
-              </TextField>
-              
-              <TextField isDisabled className="space-y-1">
-                <Label>Disabled Field</Label>
-                <Input className="w-full border border-stone-300 rounded-md px-3 py-2 bg-stone-100" value="Cannot edit this" />
+                <Label className="text-sm font-medium">Email</Label>
+                <Input className="w-full border border-stone-300 rounded-md px-3 py-2 outline-none focus:border-stone-900" placeholder="Enter your email" />
+                <Text className="text-sm text-stone-500 mt-1" slot="description">We will never share your email.</Text>
               </TextField>
             </div>
           </div>
         );
 
       default:
-        return <div>Select a component from the sidebar</div>;
+        return (
+          <div className="text-center py-12 text-stone-500">
+            Select a component from the sidebar
+          </div>
+        );
     }
   };
 
   return (
     <div className="flex min-h-screen">
-      <aside className="w-64 border-r bg-stone-50 p-4">
-        <div className="mb-4 text-xs font-semibold text-stone-500 uppercase tracking-wider">Components</div>
-        <nav className="space-y-1">
+      <aside className="w-64 border-r border-stone-200 bg-stone-50">
+        <div className="p-4 border-b border-stone-200">
+          <div className="text-xs font-semibold text-stone-500 uppercase tracking-wider">Components</div>
+        </div>
+        <nav className="p-2">
           {components.map((component) => (
             <button
               key={component.id}
               onClick={() => setSelectedComponent(component.id)}
-              className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
+              className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors outline-none ${
                 selectedComponent === component.id
-                  ? "bg-stone-900 text-stone-50"
-                  : "hover:bg-stone-200"
+                  ? "bg-stone-900 text-white"
+                  : "text-stone-700 hover:bg-stone-200"
               }`}
             >
               {component.label}
@@ -412,14 +417,12 @@ export default function ReactAriaShowcase() {
       </aside>
 
       <main className="flex-1 flex flex-col">
-        <header className="border-b px-6 py-4">
+        <header className="border-b border-stone-200 px-6 py-4">
           <h1 className="text-lg font-semibold">React Aria Components</h1>
         </header>
 
         <div className="flex-1 p-6">
-          <div className="max-w-2xl">
-            {renderComponent()}
-          </div>
+          {renderComponent()}
         </div>
       </main>
     </div>
