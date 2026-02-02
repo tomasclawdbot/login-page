@@ -46,19 +46,58 @@ export default function ReactAriaShowcase() {
   const [selectedComponent, setSelectedComponent] = useState("button");
 
   const components = [
+    // Actions
     { id: "button", label: "Button" },
-    { id: "checkbox", label: "Checkbox" },
-    { id: "date-picker", label: "Date Picker" },
-    { id: "dialog", label: "Dialog" },
-    { id: "form", label: "Form" },
-    { id: "listbox", label: "List Box" },
-    { id: "number-field", label: "Number Field" },
-    { id: "radio", label: "Radio Group" },
-    { id: "select", label: "Select" },
-    { id: "slider", label: "Slider" },
-    { id: "switch", label: "Switch" },
-    { id: "tabs", label: "Tabs" },
+    { id: "toggle-button", label: "Toggle Button" },
+    { id: "file-trigger", label: "File Trigger" },
+    
+    // Form Inputs
     { id: "text-field", label: "Text Field" },
+    { id: "search-field", label: "Search Field" },
+    { id: "number-field", label: "Number Field" },
+    { id: "date-picker", label: "Date Picker" },
+    { id: "date-range-picker", label: "Date Range Picker" },
+    { id: "time-field", label: "Time Field" },
+    { id: "checkbox", label: "Checkbox" },
+    { id: "radio", label: "Radio Group" },
+    { id: "switch", label: "Switch" },
+    { id: "slider", label: "Slider" },
+    { id: "meter", label: "Meter" },
+    { id: "progress-bar", label: "Progress Bar" },
+    { id: "form", label: "Form" },
+    
+    // Selection
+    { id: "select", label: "Select" },
+    { id: "combo-box", label: "Combo Box" },
+    { id: "listbox", label: "List Box" },
+    { id: "tag-group", label: "Tag Group" },
+    { id: "grid-list", label: "Grid List" },
+    { id: "table", label: "Table" },
+    { id: "tree", label: "Tree" },
+    
+    // Overlays
+    { id: "dialog", label: "Dialog / Modal" },
+    { id: "popover", label: "Popover" },
+    { id: "tooltip", label: "Tooltip" },
+    { id: "menu", label: "Menu" },
+    { id: "context-menu", label: "Context Menu" },
+    { id: "toast", label: "Toast" },
+    
+    // Navigation
+    { id: "tabs", label: "Tabs" },
+    { id: "breadcrumbs", label: "Breadcrumbs" },
+    { id: "link", label: "Link" },
+    { id: "disclosure", label: "Disclosure" },
+    
+    // Calendar
+    { id: "calendar", label: "Calendar" },
+    { id: "range-calendar", label: "Range Calendar" },
+    
+    // Color
+    { id: "color-picker", label: "Color Picker" },
+    
+    // Drag & Drop
+    { id: "drop-zone", label: "Drop Zone" },
   ];
 
   const renderComponent = () => {
